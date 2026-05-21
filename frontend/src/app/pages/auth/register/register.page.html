@@ -1,0 +1,110 @@
+<ion-content class="register-content" [fullscreen]="true">
+  <div class="login-bg">
+    <div class="login-bg__orb login-bg__orb--1"></div>
+    <div class="login-bg__orb login-bg__orb--2"></div>
+  </div>
+
+  <div class="register-container">
+    <div class="register-header anim-fade-up">
+      <div class="login-logo">
+        <ion-icon name="car" class="login-logo__icon"></ion-icon>
+      </div>
+      <h1><span class="text-gradient">Crear</span> Cuenta</h1>
+      <p>Únete a Parking Lot Pereira</p>
+    </div>
+
+    <div class="pl-card pl-card--glass anim-fade-up anim-delay-1" style="width:100%">
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+        <!-- Selector de Rol -->
+        <div class="role-selector">
+          <label class="pl-label">Tipo de cuenta</label>
+          <div class="role-cards">
+            <label
+              *ngFor="let role of roles"
+              class="role-card"
+              [class.role-card--active]="registerForm.get('role')?.value === role.value">
+              <input type="radio" formControlName="role" [value]="role.value" hidden />
+              <div class="role-card__content">
+                <span class="role-card__label">{{ role.label }}</span>
+                <span class="role-card__desc">{{ role.desc }}</span>
+              </div>
+              <ion-icon name="checkmark-circle" class="role-card__check"></ion-icon>
+            </label>
+          </div>
+        </div>
+
+        <!-- Nombres y Apellidos -->
+        <div class="form-row mt-16">
+          <div class="pl-form-group">
+            <label class="pl-label">Nombres</label>
+            <div class="pl-input-wrapper" [class.pl-input-wrapper--error]="f['first_name'].invalid && f['first_name'].touched">
+              <ion-icon name="person-outline" class="pl-input-icon"></ion-icon>
+              <ion-input id="reg-firstname" formControlName="first_name" placeholder="Carlos" class="pl-input"></ion-input>
+            </div>
+          </div>
+          <div class="pl-form-group">
+            <label class="pl-label">Apellidos</label>
+            <div class="pl-input-wrapper" [class.pl-input-wrapper--error]="f['last_name'].invalid && f['last_name'].touched">
+              <ion-icon name="person-outline" class="pl-input-icon"></ion-icon>
+              <ion-input id="reg-lastname" formControlName="last_name" placeholder="Gómez" class="pl-input"></ion-input>
+            </div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="pl-form-group mt-16">
+          <label class="pl-label">Correo electrónico</label>
+          <div class="pl-input-wrapper" [class.pl-input-wrapper--error]="f['email'].invalid && f['email'].touched">
+            <ion-icon name="mail-outline" class="pl-input-icon"></ion-icon>
+            <ion-input id="reg-email" type="email" formControlName="email" placeholder="tu@correo.com" class="pl-input"></ion-input>
+          </div>
+          <span class="pl-error" *ngIf="f['email'].invalid && f['email'].touched">Correo inválido</span>
+        </div>
+
+        <!-- Teléfono -->
+        <div class="pl-form-group mt-16">
+          <label class="pl-label">Teléfono <span class="optional">(opcional)</span></label>
+          <div class="pl-input-wrapper">
+            <ion-icon name="call-outline" class="pl-input-icon"></ion-icon>
+            <ion-input id="reg-phone" type="tel" formControlName="phone" placeholder="310 000 0000" class="pl-input"></ion-input>
+          </div>
+        </div>
+
+        <!-- Contraseña -->
+        <div class="pl-form-group mt-16">
+          <label class="pl-label">Contraseña</label>
+          <div class="pl-input-wrapper" [class.pl-input-wrapper--error]="f['password'].invalid && f['password'].touched">
+            <ion-icon name="lock-closed-outline" class="pl-input-icon"></ion-icon>
+            <ion-input id="reg-password" [type]="showPassword ? 'text' : 'password'" formControlName="password" placeholder="Mín. 8 caracteres" class="pl-input"></ion-input>
+            <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'" class="pl-input-icon pl-input-icon--right" (click)="showPassword = !showPassword"></ion-icon>
+          </div>
+          <span class="pl-error" *ngIf="f['password'].invalid && f['password'].touched">Mínimo 8 caracteres</span>
+        </div>
+
+        <!-- Confirmar contraseña -->
+        <div class="pl-form-group mt-16">
+          <label class="pl-label">Confirmar contraseña</label>
+          <div class="pl-input-wrapper" [class.pl-input-wrapper--error]="passwordsMismatch">
+            <ion-icon name="lock-closed-outline" class="pl-input-icon"></ion-icon>
+            <ion-input id="reg-password2" [type]="showPassword2 ? 'text' : 'password'" formControlName="password2" placeholder="Repite la contraseña" class="pl-input"></ion-input>
+            <ion-icon [name]="showPassword2 ? 'eye-off-outline' : 'eye-outline'" class="pl-input-icon pl-input-icon--right" (click)="showPassword2 = !showPassword2"></ion-icon>
+          </div>
+          <span class="pl-error" *ngIf="passwordsMismatch">Las contraseñas no coinciden</span>
+        </div>
+
+        <!-- Submit -->
+        <ion-button id="reg-submit" type="submit" expand="block" class="pl-btn-primary mt-24" [disabled]="isLoading">
+          <ion-spinner *ngIf="isLoading" name="crescent" slot="start"></ion-spinner>
+          {{ isLoading ? 'Registrando...' : 'Crear cuenta' }}
+        </ion-button>
+
+        <p class="login-register-link mt-16">
+          ¿Ya tienes cuenta?
+          <a routerLink="/auth/login" class="pl-link">Inicia sesión</a>
+        </p>
+
+      </form>
+    </div>
+  </div>
+</ion-content>

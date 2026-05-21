@@ -1,0 +1,142 @@
+.list-content { --background: var(--pl-bg-deep); --padding-start: 16px; --padding-end: 16px; }
+
+// ── Buscador ──────────────────────────────────────────────────
+.search-section {
+  padding-top: 8px;
+  margin-bottom: -4px;
+}
+.pl-searchbar {
+  --background: var(--pl-bg-card);
+  --border-radius: var(--pl-radius-md);
+  --placeholder-color: var(--pl-text-muted);
+  --color: var(--pl-text-primary);
+  --box-shadow: none;
+  border: 1px solid var(--pl-border);
+  border-radius: var(--pl-radius-md);
+  padding: 0;
+}
+
+// ── Hero saludo ───────────────────────────────────────────────
+.list-hero {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 24px 0 8px;
+
+  &__sub  { font-size: 0.85rem; color: var(--pl-text-muted); margin: 0 0 2px; }
+  &__name { font-size: 1.6rem; font-weight: 700; margin: 0; }
+
+  &__badge {
+    display: flex; align-items: center; gap: 4px;
+    background: rgba(var(--pl-primary-rgb), 0.1);
+    border: 1px solid var(--pl-border);
+    border-radius: 100px;
+    padding: 6px 12px;
+    font-size: 0.8rem; color: var(--pl-primary-light);
+    ion-icon { font-size: 14px; }
+  }
+}
+
+// ── Filtros ───────────────────────────────────────────────────
+.filter-section { padding: 16px 0 8px; }
+.filter-label   { font-size: 0.8rem; color: var(--pl-text-muted); margin: 0 0 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.filter-chips {
+  display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+.filter-chip {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--pl-bg-card);
+  border: 1px solid var(--pl-border);
+  border-radius: 100px;
+  padding: 8px 16px;
+  font-size: 0.85rem; font-weight: 500; color: var(--pl-text-secondary);
+  white-space: nowrap; cursor: pointer;
+  transition: var(--pl-transition);
+  font-family: var(--pl-font-body);
+
+  ion-icon { font-size: 16px; }
+
+  &--active {
+    background: rgba(var(--pl-primary-rgb), 0.12);
+    border-color: var(--pl-primary);
+    color: var(--pl-primary-light);
+    box-shadow: 0 0 0 2px rgba(var(--pl-primary-rgb), 0.2);
+  }
+}
+
+// ── Estados ───────────────────────────────────────────────────
+.state-loading, .state-empty {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 60px 20px; text-align: center;
+
+  ion-spinner { --color: var(--pl-primary); width: 40px; height: 40px; margin-bottom: 16px; }
+  ion-icon    { font-size: 64px; color: var(--pl-text-muted); margin-bottom: 16px; }
+  h3 { font-size: 1.2rem; margin-bottom: 8px; }
+  p  { color: var(--pl-text-muted); max-width: 260px; }
+}
+
+// ── Grid de parqueaderos ──────────────────────────────────────
+.lots-grid { display: flex; flex-direction: column; gap: 14px; padding-top: 4px; }
+
+.section-title {
+  font-size: 0.82rem; color: var(--pl-text-muted);
+  text-transform: uppercase; letter-spacing: 0.06em; margin: 0;
+}
+
+// ── Tarjeta de parqueadero ────────────────────────────────────
+.lot-card {
+  cursor: pointer;
+
+  &__header {
+    display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px;
+  }
+
+  &__icon-wrap {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--pl-gradient-primary);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    ion-icon { font-size: 22px; color: white; }
+  }
+
+  &__title-wrap { flex: 1; min-width: 0; }
+  &__name       { font-size: 1rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
+  &__address    { font-size: 0.8rem; color: var(--pl-text-muted); display: flex; align-items: center; gap: 4px; margin: 0;
+    ion-icon { font-size: 12px; } }
+  &__arrow      { font-size: 18px; color: var(--pl-text-muted); margin-top: 2px; }
+
+  &__stats {
+    display: flex; gap: 12px; margin-bottom: 14px;
+  }
+}
+
+.lot-stat {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--pl-border);
+  border-radius: var(--pl-radius-sm);
+  min-width: 60px;
+
+  ion-icon { font-size: 14px; color: var(--pl-text-muted); margin-bottom: 2px; }
+  &__value { font-size: 1.3rem; font-weight: 700; font-family: var(--pl-font-heading); line-height: 1; }
+  &__label { font-size: 0.65rem; color: var(--pl-text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 3px; }
+}
+
+// ── Barra de disponibilidad ───────────────────────────────────
+.lot-progress {
+  height: 6px; background: rgba(255,255,255,0.06);
+  border-radius: 100px; overflow: hidden;
+
+  &__bar {
+    height: 100%; border-radius: 100px;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  &__label {
+    font-size: 0.72rem; color: var(--pl-text-muted);
+    margin: 6px 0 0; text-align: right;
+  }
+}

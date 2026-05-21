@@ -1,0 +1,293 @@
+.admin-content {
+  --background: var(--pl-bg-deep);
+  --padding-start: 16px;
+  --padding-end: 16px;
+}
+
+// Helper margins
+.mt-16 { margin-top: 16px; }
+.mt-8 { margin-top: 8px; }
+
+// ── Hero ──────────────────────────────────────────────────────
+.admin-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0 20px;
+
+  &__sub  { font-size: 0.82rem; color: var(--pl-text-muted); margin: 0 0 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+  &__name { font-size: 1.7rem; font-weight: 700; margin: 0; }
+
+  &__avatar {
+    width: 52px;
+    height: 52px;
+    background: var(--pl-gradient-primary);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(var(--pl-primary-rgb), 0.35);
+    ion-icon { font-size: 26px; color: white; }
+  }
+}
+
+// ── Lot selector ──────────────────────────────────────────────
+.lot-selector { margin-bottom: 8px; }
+.lot-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.lot-tab {
+  background: var(--pl-bg-card);
+  border: 1px solid var(--pl-border);
+  border-radius: 100px;
+  padding: 8px 18px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--pl-text-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: var(--pl-transition);
+  font-family: var(--pl-font-body);
+  &--active { background: rgba(var(--pl-primary-rgb),.12); border-color: var(--pl-primary); color: var(--pl-primary-light); }
+}
+
+// ── Segment Custom Styling ────────────────────────────────────
+.segment-container {
+  margin-bottom: 12px;
+}
+.pl-segment {
+  background: var(--pl-bg-card);
+  border: 1px solid var(--pl-border);
+  border-radius: var(--pl-radius-md);
+  padding: 4px;
+  
+  ion-segment-button {
+    --color: var(--pl-text-muted);
+    --color-checked: var(--pl-primary-light);
+    --indicator-color: rgba(var(--pl-primary-rgb), 0.15);
+    --border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.88rem;
+  }
+}
+
+// ── Stats grid ────────────────────────────────────────────────
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  padding: 16px;
+  border-radius: var(--pl-radius-md);
+  border: 1px solid var(--pl-border);
+  display: flex;
+  flex-direction: column;
+
+  &__value {
+    font-family: var(--pl-font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 4px;
+    white-space: nowrap;
+  }
+  &__label { font-size: 0.75rem; color: var(--pl-text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  &__icon  { position: absolute; right: 12px; top: 12px; font-size: 28px; opacity: 0.15; }
+
+  &--available { background: rgba(var(--pl-success-rgb),.06); border-color: rgba(var(--pl-success-rgb),.2); .stat-card__value, .stat-card__icon { color: var(--pl-success); } }
+  &--reserved  { background: rgba(var(--pl-warning-rgb),.06); border-color: rgba(var(--pl-warning-rgb),.2); .stat-card__value, .stat-card__icon { color: var(--pl-warning); } }
+  &--occupied  { background: rgba(var(--pl-danger-rgb),.06);  border-color: rgba(var(--pl-danger-rgb),.2);  .stat-card__value, .stat-card__icon { color: var(--pl-danger);  } }
+  &--total     { background: rgba(var(--pl-primary-rgb),.06); border-color: rgba(var(--pl-primary-rgb),.2); .stat-card__value, .stat-card__icon { color: var(--pl-primary-light); } }
+  &--earnings  { background: rgba(99, 102, 241, 0.06); border-color: rgba(99, 102, 241, 0.2); .stat-card__value, .stat-card__icon { color: rgb(129, 140, 248); } }
+}
+
+.lot-info-card {
+  padding: 16px;
+  h3 { margin: 0 0 8px 0; font-family: var(--pl-font-heading); font-size: 1.2rem; }
+  p {
+    margin: 4px 0;
+    font-size: 0.9rem;
+    color: var(--pl-text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    ion-icon { color: var(--pl-primary-light); }
+  }
+}
+
+// ── Address strip ─────────────────────────────────────────────
+.selected-lot-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--pl-text-muted);
+  margin-bottom: 16px;
+  ion-icon { font-size: 14px; color: var(--pl-primary-light); }
+}
+
+.section-label {
+  font-size: 0.78rem;
+  color: var(--pl-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 10px;
+}
+
+// ── Grilla de control ─────────────────────────────────────────
+.spaces-control-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.control-tile {
+  padding: 16px;
+  border-radius: var(--pl-radius-md);
+  border: 1px solid var(--pl-border);
+  background: var(--pl-bg-card);
+  transition: var(--pl-transition);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: justify;
+    justify-content: space-between;
+    width: 100%;
+  }
+  &__num {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--pl-text-primary);
+    font-family: var(--pl-font-heading);
+    ion-icon { font-size: 20px; }
+  }
+
+  &__toggle-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    .toggle-status-label {
+      font-size: 0.8rem;
+      color: var(--pl-text-muted);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--pl-border);
+    padding-top: 10px;
+    
+    .buttons-wrap {
+      display: flex;
+      gap: 8px;
+    }
+  }
+
+  &--available { border-left: 4px solid var(--pl-success); .control-tile__num ion-icon { color: var(--pl-success); } }
+  &--reserved  { border-left: 4px solid var(--pl-warning); .control-tile__num ion-icon { color: var(--pl-warning); } }
+  &--occupied  { border-left: 4px solid var(--pl-danger);  .control-tile__num ion-icon { color: var(--pl-danger);  } }
+}
+
+.pl-toggle {
+  --handle-width: 18px;
+  --handle-height: 18px;
+  --track-background: var(--pl-border);
+  height: 24px;
+}
+
+.transition-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--pl-transition);
+  font-family: var(--pl-font-body);
+  border: 1px solid;
+
+  ion-icon { font-size: 14px; }
+
+  &--available {
+    background: rgba(var(--pl-success-rgb),.1); border-color: rgba(var(--pl-success-rgb),.3);
+    color: var(--pl-success);
+    &:hover { background: rgba(var(--pl-success-rgb),.2); }
+  }
+  &--occupied {
+    background: rgba(var(--pl-danger-rgb),.1); border-color: rgba(var(--pl-danger-rgb),.3);
+    color: var(--pl-danger);
+    &:hover { background: rgba(var(--pl-danger-rgb),.2); }
+  }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+// ── Reservas list ─────────────────────────────────────────────
+.reservations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.res-card {
+  padding: 16px;
+  
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--pl-border);
+    padding-bottom: 8px;
+  }
+  &__code {
+    font-weight: 700;
+    font-family: var(--pl-font-heading);
+    color: var(--pl-text-primary);
+  }
+  &__body {
+    p {
+      margin: 6px 0;
+      font-size: 0.88rem;
+      color: var(--pl-text-secondary);
+      strong { color: var(--pl-text-primary); }
+    }
+  }
+}
+
+.plate-badge {
+  background: #facc15;
+  color: #1e293b;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  border: 1px solid #e2e8f0;
+}
+
+.notes-text {
+  font-style: italic;
+  color: var(--pl-text-muted);
+}
+
+.state-loading, .state-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  ion-spinner { --color: var(--pl-primary); width: 40px; height: 40px; margin-bottom: 16px; }
+  ion-icon { font-size: 64px; color: var(--pl-text-muted); margin-bottom: 16px; }
+  h3 { margin-bottom: 8px; } p { color: var(--pl-text-muted); max-width: 280px; }
+}

@@ -1,0 +1,208 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      Panel <span class="text-gradient">Admin</span>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button id="btn-refresh-admin" (click)="reloadSelectedLot()" fill="clear">
+        <ion-icon name="refresh-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+      <ion-button id="btn-admin-logout" (click)="logout()" fill="clear">
+        <ion-icon name="log-out-outline" slot="icon-only" color="danger"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="admin-content">
+
+  <!-- Cargando -->
+  <div *ngIf="isLoading" class="state-loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando parqueaderos y datos...</p>
+  </div>
+
+  <ng-container *ngIf="!isLoading">
+
+    <!-- Saludo y nombre -->
+    <div class="admin-hero anim-fade-up">
+      <div>
+        <p class="admin-hero__sub">Panel de Control</p>
+        <h2 class="admin-hero__name">{{ (currentUser?.full_name ?? '').split(' ')[0] }}</h2>
+      </div>
+      <div class="admin-hero__avatar">
+        <ion-icon name="shield-checkmark-outline"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Sin parqueaderos -->
+    <div *ngIf="lots.length === 0" class="state-empty anim-fade-in">
+      <ion-icon name="business-outline"></ion-icon>
+      <h3>Sin Parqueaderos</h3>
+      <p>Aún no tienes parqueaderos registrados. Contacta al soporte para agregarlos.</p>
+    </div>
+
+    <ng-container *ngIf="lots.length > 0">
+
+      <!-- Selector de parqueadero (si tiene varios) -->
+      <div class="lot-selector anim-fade-up anim-delay-1" *ngIf="lots.length > 1">
+        <p class="section-label">Mis Parqueaderos</p>
+        <div class="lot-tabs">
+          <button
+            *ngFor="let lot of lots; trackBy: trackById"
+            class="lot-tab"
+            [class.lot-tab--active]="selectedLot?.id === lot.id"
+            (click)="selectLot(lot)"
+            [id]="'lot-tab-' + lot.id">
+            {{ lot.name }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Segmentos de navegación de subpantallas -->
+      <div class="segment-container anim-fade-up anim-delay-1 mt-16">
+        <ion-segment [(ngModel)]="activeSegment" mode="md" class="pl-segment">
+          <ion-segment-button value="metrics">
+            <ion-label>Métricas</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="spaces">
+            <ion-label>Cupos</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="reservations">
+            <ion-label>Reservas</ion-label>
+          </ion-segment-button>
+        </ion-segment>
+      </div>
+
+      <!-- ── SUBPANTALLA: MÉTRICAS PRINCIPALES ────────────────────────── -->
+      <div *ngIf="activeSegment === 'metrics'" class="anim-fade-in mt-16">
+        <div class="stats-grid" *ngIf="selectedLot">
+          <div class="stat-card stat-card--total">
+            <span class="stat-card__value">{{ stats.total }}</span>
+            <span class="stat-card__label">Cupos Totales</span>
+            <ion-icon name="grid" class="stat-card__icon"></ion-icon>
+          </div>
+          <div class="stat-card stat-card--occupied">
+            <span class="stat-card__value">{{ occupiedToday }}</span>
+            <span class="stat-card__label">Ocupados Hoy</span>
+            <ion-icon name="car-sport" class="stat-card__icon"></ion-icon>
+          </div>
+          <div class="stat-card stat-card--earnings">
+            <span class="stat-card__value">${{ estimatedEarnings | number:'1.0-0' }} COP</span>
+            <span class="stat-card__label">Ganancias Hoy</span>
+            <ion-icon name="cash-outline" class="stat-card__icon"></ion-icon>
+          </div>
+          <div class="stat-card stat-card--available">
+            <span class="stat-card__value">{{ stats.available }}</span>
+            <span class="stat-card__label">Libres Ahora</span>
+            <ion-icon name="checkmark-circle" class="stat-card__icon"></ion-icon>
+          </div>
+        </div>
+
+        <div class="lot-info-card pl-card mt-16" *ngIf="selectedLot">
+          <h3>{{ selectedLot.name }}</h3>
+          <p><ion-icon name="location-outline"></ion-icon> {{ selectedLot.address }}</p>
+          <p><ion-icon name="call-outline"></ion-icon> {{ selectedLot.phone || 'Sin teléfono' }}</p>
+        </div>
+      </div>
+
+      <!-- ── SUBPANTALLA: GESTIÓN DE CUPOS ────────────────────────────── -->
+      <div *ngIf="activeSegment === 'spaces'" class="anim-fade-in mt-16">
+        <div class="selected-lot-header" *ngIf="selectedLot">
+          <ion-icon name="location-outline"></ion-icon>
+          <span>{{ selectedLot.name }} — {{ selectedLot.address }}</span>
+        </div>
+
+        <p class="section-label">Gestión de Cupos (Disponible / Ocupado / Reservado)</p>
+        
+        <div class="spaces-control-grid">
+          <div
+            *ngFor="let space of selectedLot?.spaces; trackBy: trackById"
+            class="control-tile"
+            [class]="'control-tile--' + getStatusClass(space.status)"
+            [id]="'control-space-' + space.id">
+
+            <div class="control-tile__header">
+              <div class="control-tile__num">
+                <ion-icon [name]="space.vehicle_type === 'CAR' ? 'car' : 'bicycle'"></ion-icon>
+                {{ space.space_number }}
+              </div>
+              
+              <!-- Toggle rápido de Disponible (0) <-> Ocupado/Mantenimiento (2) -->
+              <div class="control-tile__toggle-wrap">
+                <span class="toggle-status-label">{{ space.status === 2 ? 'Mantenimiento' : 'Disponible' }}</span>
+                <ion-toggle
+                  [checked]="space.status === 2"
+                  [disabled]="space.status === 1 || isUpdating"
+                  (ionChange)="toggleSpaceStatus(space, $event)"
+                  color="danger"
+                  class="pl-toggle">
+                </ion-toggle>
+              </div>
+            </div>
+
+            <!-- Controles Manuales Completos de Estado -->
+            <div class="control-tile__actions mt-8">
+              <span class="pl-badge" [class]="'pl-badge--' + getStatusClass(space.status)">
+                {{ getStatusLabel(space.status) }}
+              </span>
+              
+              <div class="buttons-wrap">
+                <button
+                  *ngFor="let transition of getNextStatuses(space.status)"
+                  class="transition-btn"
+                  [class]="'transition-btn--' + getStatusClass(transition.value)"
+                  (click)="changeStatus(space, transition.value)"
+                  [disabled]="isUpdating"
+                  [id]="'btn-status-' + space.id + '-' + transition.value">
+                  <ion-icon [name]="transition.icon"></ion-icon>
+                  {{ transition.label }}
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SUBPANTALLA: HISTORIAL DE RESERVAS ────────────────────────── -->
+      <div *ngIf="activeSegment === 'reservations'" class="anim-fade-in mt-16">
+        <p class="section-label">Historial de Reservas Recientes</p>
+
+        <div *ngIf="adminReservations.length === 0" class="state-empty">
+          <ion-icon name="receipt-outline"></ion-icon>
+          <h3>Sin reservas registradas</h3>
+          <p>No se han realizado reservas en tus parqueaderos aún.</p>
+        </div>
+
+        <div *ngIf="adminReservations.length > 0" class="reservations-list">
+          <div
+            *ngFor="let res of adminReservations; trackBy: trackById"
+            class="res-card pl-card"
+            [id]="'admin-res-' + res.id">
+
+            <div class="res-card__header">
+              <span class="res-card__code">{{ res.reservation_code }}</span>
+              <span class="pl-badge" [class]="'pl-badge--' + res.status.toLowerCase()">
+                {{ res.status_label }}
+              </span>
+            </div>
+
+            <div class="res-card__body mt-8">
+              <p><strong>Conductor:</strong> {{ res.user_name }}</p>
+              <p><strong>Cupo asignado:</strong> {{ res.space_detail.space_number }} ({{ res.space_detail.vehicle_type_label }})</p>
+              <p><strong>Placa del vehículo:</strong> <span class="plate-badge">{{ res.vehicle_plate || 'N/D' }}</span></p>
+              <p><strong>Fecha/Hora:</strong> {{ res.created_at | date:'dd/MM/yyyy, hh:mm a' }}</p>
+              <p *ngIf="res.notes"><strong>Notas:</strong> <span class="notes-text">"{{ res.notes }}"</span></p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </ng-container>
+
+  </ng-container>
+
+  <div style="height: 40px;"></div>
+</ion-content>

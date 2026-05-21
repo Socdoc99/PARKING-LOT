@@ -1,0 +1,23 @@
+# --- Python / Django ---
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+db.sqlite3
+
+# --- Node / Ionic / Angular ---
+node_modules/
+.sourcemaps/
+.sass-cache/
+/connect.lock
+/coverage
+/dist
+/www
+.editorconfig
+
+# --- Sistema OS / IDEs ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

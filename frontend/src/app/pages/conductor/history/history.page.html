@@ -1,0 +1,107 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/conductor/parking-list" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Mis Reservas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="history-content">
+
+  <!-- Filtros de estado -->
+  <div class="history-filters anim-fade-up">
+    <div class="filter-chips">
+      <button
+        *ngFor="let opt of statusOptions"
+        class="filter-chip"
+        [class.filter-chip--active]="selectedStatus === opt.value"
+        (click)="onStatusChange(opt.value)">
+        {{ opt.label }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Cargando -->
+  <div *ngIf="isLoading" class="state-loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando historial...</p>
+  </div>
+
+  <!-- Sin reservas -->
+  <div *ngIf="!isLoading && reservations.length === 0" class="state-empty anim-fade-in">
+    <ion-icon name="receipt-outline"></ion-icon>
+    <h3>Sin reservas</h3>
+    <p>Aún no tienes reservas{{ selectedStatus ? ' con este estado' : '' }}.</p>
+    <ion-button routerLink="/conductor/parking-list" class="mt-16" fill="outline">
+      Buscar Parqueaderos
+    </ion-button>
+  </div>
+
+  <!-- Lista de reservas -->
+  <div *ngIf="!isLoading && reservations.length > 0" class="reservations-list">
+    <div
+      *ngFor="let res of reservations; trackBy: trackById; let i = index"
+      class="res-card pl-card anim-fade-up"
+      [style.animation-delay]="(i * 0.06) + 's'"
+      [style.opacity]="0"
+      [id]="'res-card-' + res.id">
+
+      <!-- Cabecera -->
+      <div class="res-card__header">
+        <div class="res-card__code">{{ res.reservation_code }}</div>
+        <span class="pl-badge" [class]="getBadgeClass(res.status)">
+          {{ res.status_label }}
+        </span>
+      </div>
+
+      <!-- Parqueadero -->
+      <div class="res-card__lot">
+        <ion-icon name="business-outline"></ion-icon>
+        <div>
+          <p class="res-card__lot-name">{{ res.parking_lot_name }}</p>
+          <p class="res-card__lot-address">{{ res.parking_lot_address }}</p>
+        </div>
+      </div>
+
+      <!-- Detalles -->
+      <div class="res-card__details">
+        <div class="res-card__detail">
+          <ion-icon name="grid-outline"></ion-icon>
+          <span>Cupo <strong>{{ res.space_detail.space_number }}</strong></span>
+        </div>
+        <div class="res-card__detail">
+          <ion-icon name="car-outline"></ion-icon>
+          <span>{{ res.vehicle_plate || 'Sin placa' }}</span>
+        </div>
+        <div class="res-card__detail">
+          <ion-icon name="time-outline"></ion-icon>
+          <span>{{ formatDate(res.created_at) }}</span>
+        </div>
+      </div>
+
+      <!-- Notas -->
+      <p class="res-card__notes" *ngIf="res.notes">
+        <ion-icon name="chatbubble-outline"></ion-icon>
+        {{ res.notes }}
+      </p>
+
+      <!-- Botón cancelar (solo CONFIRMED) -->
+      <ion-button
+        *ngIf="res.status === 'CONFIRMED'"
+        expand="block"
+        fill="outline"
+        color="danger"
+        size="small"
+        class="res-card__cancel mt-16"
+        (click)="cancelReservation(res)"
+        [id]="'btn-cancel-' + res.id">
+        <ion-icon name="close-circle-outline" slot="start"></ion-icon>
+        Cancelar Reserva
+      </ion-button>
+
+    </div>
+  </div>
+
+  <div style="height: 32px;"></div>
+</ion-content>

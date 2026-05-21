@@ -1,0 +1,88 @@
+// ============================================================
+// PARKING LOT — Design System Variables
+// Tema oscuro premium con acentos eléctricos
+// ============================================================
+
+:root {
+  // ── Paleta principal ──────────────────────────────────────
+  --pl-bg-deep:        #0A0E1A;
+  --pl-bg-surface:     #111827;
+  --pl-bg-card:        #1A2235;
+  --pl-bg-card-hover:  #1F2B42;
+  --pl-bg-glass:       rgba(26, 34, 53, 0.8);
+
+  --pl-primary:        #6C63FF;
+  --pl-primary-light:  #8B84FF;
+  --pl-primary-dark:   #4F48D9;
+  --pl-primary-rgb:    108, 99, 255;
+
+  --pl-accent:         #00D4FF;
+  --pl-accent-rgb:     0, 212, 255;
+
+  --pl-success:        #4ECDC4;
+  --pl-success-rgb:    78, 205, 196;
+
+  --pl-warning:        #FFD166;
+  --pl-warning-rgb:    255, 209, 102;
+
+  --pl-danger:         #EF476F;
+  --pl-danger-rgb:     239, 71, 111;
+
+  --pl-text-primary:   #F0F4FF;
+  --pl-text-secondary: #8B98B8;
+  --pl-text-muted:     #4A5578;
+
+  --pl-border:         rgba(108, 99, 255, 0.15);
+  --pl-border-active:  rgba(108, 99, 255, 0.5);
+
+  // ── Gradientes ────────────────────────────────────────────
+  --pl-gradient-primary: linear-gradient(135deg, #6C63FF 0%, #00D4FF 100%);
+  --pl-gradient-card:    linear-gradient(145deg, #1A2235 0%, #111827 100%);
+  --pl-gradient-hero:    linear-gradient(180deg, #0D1424 0%, #0A0E1A 100%);
+
+  // ── Sombras ───────────────────────────────────────────────
+  --pl-shadow-sm:  0 2px 8px rgba(0, 0, 0, 0.3);
+  --pl-shadow-md:  0 4px 20px rgba(0, 0, 0, 0.4);
+  --pl-shadow-lg:  0 8px 40px rgba(0, 0, 0, 0.5);
+  --pl-shadow-glow: 0 0 30px rgba(108, 99, 255, 0.2);
+
+  // ── Tipografía ────────────────────────────────────────────
+  --pl-font-body:    'Inter', -apple-system, sans-serif;
+  --pl-font-heading: 'Space Grotesk', 'Inter', sans-serif;
+
+  // ── Radios ────────────────────────────────────────────────
+  --pl-radius-sm:  8px;
+  --pl-radius-md:  12px;
+  --pl-radius-lg:  20px;
+  --pl-radius-xl:  28px;
+
+  // ── Transiciones ──────────────────────────────────────────
+  --pl-transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --pl-transition-slow: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+  // ── Override variables de Ionic ───────────────────────────
+  --ion-background-color:      var(--pl-bg-deep);
+  --ion-background-color-rgb:  10, 14, 26;
+  --ion-text-color:            var(--pl-text-primary);
+  --ion-text-color-rgb:        240, 244, 255;
+
+  --ion-color-primary:         var(--pl-primary);
+  --ion-color-primary-rgb:     var(--pl-primary-rgb);
+  --ion-color-primary-shade:   var(--pl-primary-dark);
+  --ion-color-primary-tint:    var(--pl-primary-light);
+
+  --ion-color-success:         var(--pl-success);
+  --ion-color-success-rgb:     var(--pl-success-rgb);
+  --ion-color-warning:         var(--pl-warning);
+  --ion-color-warning-rgb:     var(--pl-warning-rgb);
+  --ion-color-danger:          var(--pl-danger);
+  --ion-color-danger-rgb:      var(--pl-danger-rgb);
+
+  --ion-toolbar-background:    var(--pl-bg-surface);
+  --ion-toolbar-color:         var(--pl-text-primary);
+  --ion-item-background:       var(--pl-bg-card);
+  --ion-card-background:       var(--pl-bg-card);
+
+  --ion-font-family:           var(--pl-font-body);
+  --ion-border-color:          var(--pl-border);
+}

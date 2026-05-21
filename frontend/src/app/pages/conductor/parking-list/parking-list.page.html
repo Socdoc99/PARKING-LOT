@@ -1,0 +1,145 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      <span class="text-gradient">Parking</span> Lot
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button id="btn-history" (click)="goToHistory()" fill="clear">
+        <ion-icon name="time-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+      <ion-button id="btn-logout" (click)="logout()" fill="clear">
+        <ion-icon name="log-out-outline" slot="icon-only" color="danger"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="list-content">
+
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content pullingIcon="chevron-down" refreshingSpinner="crescent"></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Hero saludo -->
+  <div class="list-hero anim-fade-up">
+    <div class="list-hero__greeting">
+      <p class="list-hero__sub">Bienvenido 👋</p>
+      <h2 class="admin-hero__name">{{ currentUser?.full_name!.split(' ')[0] }}</h2>
+    </div>
+    <div class="list-hero__badge">
+      <ion-icon name="location-outline"></ion-icon>
+      Pereira
+    </div>
+  </div>
+
+  <!-- Buscador de parqueaderos -->
+  <div class="search-section anim-fade-up anim-delay-1">
+    <ion-searchbar
+      [value]="searchTerm"
+      (ionInput)="onSearchChange($event)"
+      placeholder="Buscar parqueadero, dirección..."
+      class="pl-searchbar"
+      debounce="250">
+    </ion-searchbar>
+  </div>
+
+  <!-- Filtros de tipo de vehículo -->
+  <div class="filter-section anim-fade-up anim-delay-1">
+    <p class="filter-label">Filtrar por vehículo</p>
+    <div class="filter-chips">
+      <button
+        *ngFor="let opt of filterOptions"
+        class="filter-chip"
+        [class.filter-chip--active]="selectedFilter === opt.value"
+        (click)="onFilterChange(opt.value)"
+        [id]="'filter-' + opt.value">
+        <ion-icon [name]="opt.icon"></ion-icon>
+        {{ opt.label }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Estado: cargando -->
+  <div *ngIf="isLoading" class="state-loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Buscando parqueaderos...</p>
+  </div>
+
+  <!-- Estado: sin resultados -->
+  <div *ngIf="!isLoading && lots.length === 0" class="state-empty anim-fade-in">
+    <ion-icon name="search-outline"></ion-icon>
+    <h3>Sin resultados</h3>
+    <p>No hay parqueaderos disponibles para el filtro seleccionado.</p>
+    <ion-button fill="outline" (click)="onFilterChange('')" class="mt-16">
+      Ver todos
+    </ion-button>
+  </div>
+
+  <!-- Lista de parqueaderos -->
+  <div *ngIf="!isLoading && lots.length > 0" class="lots-grid">
+    <p class="section-title anim-fade-up anim-delay-2">
+      {{ lots.length }} parqueadero{{ lots.length !== 1 ? 's' : '' }} disponible{{ lots.length !== 1 ? 's' : '' }}
+    </p>
+
+    <div
+      *ngFor="let lot of lots; trackBy: trackById; let i = index"
+      class="lot-card pl-card pl-card--hoverable anim-fade-up"
+      [style.animation-delay]="(i * 0.05 + 0.2) + 's'"
+      [style.opacity]="0"
+      (click)="goToDetail(lot)"
+      [id]="'lot-card-' + lot.id">
+
+      <!-- Cabecera de la tarjeta -->
+      <div class="lot-card__header">
+        <div class="lot-card__icon-wrap">
+          <ion-icon name="business-outline"></ion-icon>
+        </div>
+        <div class="lot-card__title-wrap">
+          <h3 class="lot-card__name">{{ lot.name }}</h3>
+          <p class="lot-card__address">
+            <ion-icon name="location-outline"></ion-icon>
+            {{ lot.address }}
+          </p>
+        </div>
+        <ion-icon name="chevron-forward" class="lot-card__arrow"></ion-icon>
+      </div>
+
+      <!-- Stats de disponibilidad -->
+      <div class="lot-card__stats">
+        <div class="lot-stat">
+          <span class="lot-stat__value" [style.color]="getAvailabilityColor(lot)">
+            {{ getTotalAvailable(lot) }}
+          </span>
+          <span class="lot-stat__label">Libres</span>
+        </div>
+        <div class="lot-stat">
+          <span class="lot-stat__value">{{ lot.total_spaces }}</span>
+          <span class="lot-stat__label">Total</span>
+        </div>
+        <div class="lot-stat lot-stat--car" *ngIf="lot.vehicle_type !== 'MOTO'">
+          <ion-icon name="car-outline"></ion-icon>
+          <span class="lot-stat__value">{{ lot.available_cars }}</span>
+          <span class="lot-stat__label">Autos</span>
+        </div>
+        <div class="lot-stat lot-stat--moto" *ngIf="lot.vehicle_type !== 'CAR'">
+          <ion-icon name="bicycle-outline"></ion-icon>
+          <span class="lot-stat__value">{{ lot.available_motorcycles }}</span>
+          <span class="lot-stat__label">Motos</span>
+        </div>
+      </div>
+
+      <!-- Barra de disponibilidad -->
+      <div class="lot-progress">
+        <div
+          class="lot-progress__bar"
+          [style.width]="getAvailabilityPercent(lot) + '%'"
+          [style.background]="getAvailabilityColor(lot)">
+        </div>
+      </div>
+      <p class="lot-progress__label">{{ getAvailabilityPercent(lot) }}% disponible</p>
+
+    </div>
+  </div>
+
+  <div style="height: 32px;"></div>
+</ion-content>

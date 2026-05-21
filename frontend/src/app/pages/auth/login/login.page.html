@@ -1,0 +1,95 @@
+<ion-content class="login-content" [fullscreen]="true">
+
+  <!-- Fondo decorativo con gradiente animado -->
+  <div class="login-bg">
+    <div class="login-bg__orb login-bg__orb--1"></div>
+    <div class="login-bg__orb login-bg__orb--2"></div>
+  </div>
+
+  <div class="login-container">
+
+    <!-- Logo y título -->
+    <div class="login-header anim-fade-up">
+      <div class="login-logo">
+        <ion-icon name="car" class="login-logo__icon"></ion-icon>
+      </div>
+      <h1 class="login-title">
+        <span class="text-gradient">Parking</span> Lot
+      </h1>
+      <p class="login-subtitle">Reservas inteligentes en Pereira</p>
+    </div>
+
+    <!-- Formulario -->
+    <div class="login-card pl-card pl-card--glass anim-fade-up anim-delay-1">
+      <h2 class="login-card__title">Iniciar Sesión</h2>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+        <!-- Email -->
+        <div class="pl-form-group">
+          <label class="pl-label">Correo electrónico</label>
+          <div class="pl-input-wrapper" [class.pl-input-wrapper--error]="emailCtrl?.invalid && emailCtrl?.touched">
+            <ion-icon name="mail-outline" class="pl-input-icon"></ion-icon>
+            <ion-input
+              id="login-email"
+              type="email"
+              formControlName="email"
+              placeholder="tu@correo.com"
+              autocomplete="email"
+              class="pl-input">
+            </ion-input>
+          </div>
+          <span class="pl-error" *ngIf="emailCtrl?.invalid && emailCtrl?.touched">
+            Ingresa un correo válido
+          </span>
+        </div>
+
+        <!-- Contraseña -->
+        <div class="pl-form-group mt-16">
+          <label class="pl-label">Contraseña</label>
+          <div class="pl-input-wrapper" [class.pl-input-wrapper--error]="passwordCtrl?.invalid && passwordCtrl?.touched">
+            <ion-icon name="lock-closed-outline" class="pl-input-icon"></ion-icon>
+            <ion-input
+              id="login-password"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              class="pl-input">
+            </ion-input>
+            <ion-icon
+              [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
+              class="pl-input-icon pl-input-icon--right"
+              (click)="togglePassword()">
+            </ion-icon>
+          </div>
+          <span class="pl-error" *ngIf="passwordCtrl?.invalid && passwordCtrl?.touched">
+            Mínimo 8 caracteres
+          </span>
+        </div>
+
+        <!-- Botón submit -->
+        <ion-button
+          id="login-submit"
+          type="submit"
+          expand="block"
+          class="pl-btn-primary mt-24"
+          [disabled]="isLoading">
+          <ion-spinner *ngIf="isLoading" name="crescent" slot="start"></ion-spinner>
+          {{ isLoading ? 'Entrando...' : 'Ingresar' }}
+        </ion-button>
+
+      </form>
+
+      <!-- Divider -->
+      <div class="pl-divider mt-24">o</div>
+
+      <!-- Link a registro -->
+      <p class="login-register-link mt-16">
+        ¿No tienes cuenta?
+        <a routerLink="/auth/register" class="pl-link">Regístrate aquí</a>
+      </p>
+    </div>
+
+  </div>
+</ion-content>

@@ -1,0 +1,7 @@
+{
+  "name": "parking-lot-app",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

@@ -1,0 +1,134 @@
+.detail-content { --background: var(--pl-bg-deep); --padding-start: 16px; --padding-end: 16px; }
+.skeleton-wrap   { padding-top: 20px; }
+
+// ── Info del parqueadero ──────────────────────────────────────
+.lot-info {
+  margin-top: 20px;
+
+  &__header { display: flex; gap: 14px; margin-bottom: 16px; }
+  &__icon {
+    width: 52px; height: 52px; flex-shrink: 0;
+    background: var(--pl-gradient-primary); border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    ion-icon { font-size: 26px; color: white; }
+  }
+  &__name    { font-size: 1.15rem; margin-bottom: 4px; }
+  &__address, &__phone {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 0.82rem; color: var(--pl-text-muted); margin: 0 0 2px;
+    ion-icon { font-size: 12px; }
+  }
+
+  &__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+}
+
+// ── Filtro de cupos ───────────────────────────────────────────
+.space-filter { padding: 20px 0 8px; }
+.filter-label { font-size: 0.78rem; color: var(--pl-text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 10px; }
+.filter-chips { display: flex; gap: 8px; }
+.filter-chip {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--pl-bg-card); border: 1px solid var(--pl-border);
+  border-radius: 100px; padding: 7px 14px;
+  font-size: 0.82rem; font-weight: 500; color: var(--pl-text-secondary);
+  cursor: pointer; transition: var(--pl-transition); font-family: var(--pl-font-body);
+  ion-icon { font-size: 14px; }
+  &--active {
+    background: rgba(var(--pl-primary-rgb), 0.12);
+    border-color: var(--pl-primary); color: var(--pl-primary-light);
+  }
+}
+
+// ── Leyenda ───────────────────────────────────────────────────
+.legend {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  padding: 8px 0 16px; font-size: 0.78rem;
+}
+.legend-item {
+  display: flex; align-items: center; gap: 5px; color: var(--pl-text-muted);
+  ion-icon { font-size: 14px; }
+  &--available ion-icon { color: var(--pl-success); }
+  &--reserved  ion-icon { color: var(--pl-warning); }
+  &--occupied  ion-icon { color: var(--pl-danger);  }
+}
+
+// ── Grilla de cupos ───────────────────────────────────────────
+.spaces-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.space-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; padding: 12px 8px;
+  border-radius: var(--pl-radius-md);
+  border: 1px solid var(--pl-border);
+  background: var(--pl-bg-card);
+  cursor: pointer; transition: var(--pl-transition);
+  font-family: var(--pl-font-body);
+  min-height: 85px;
+
+  &__icon   { font-size: 18px; }
+  &__number { font-size: 0.85rem; font-weight: 700; color: var(--pl-text-primary); }
+  &__status { font-size: 14px; }
+
+  &--available {
+    border-color: rgba(var(--pl-success-rgb), 0.3);
+    background: rgba(var(--pl-success-rgb), 0.06);
+    .space-tile__icon, .space-tile__status { color: var(--pl-success); }
+    &:hover { transform: scale(1.04); box-shadow: 0 4px 16px rgba(var(--pl-success-rgb), 0.2); }
+  }
+  &--reserved {
+    border-color: rgba(var(--pl-warning-rgb), 0.25);
+    background: rgba(var(--pl-warning-rgb), 0.05);
+    opacity: 0.7;
+    .space-tile__icon, .space-tile__status { color: var(--pl-warning); }
+  }
+  &--occupied {
+    border-color: rgba(var(--pl-danger-rgb), 0.2);
+    background: rgba(var(--pl-danger-rgb), 0.04);
+    opacity: 0.5;
+    .space-tile__icon, .space-tile__status { color: var(--pl-danger); }
+  }
+
+  &:disabled { cursor: not-allowed; }
+}
+
+// ── Panel de reserva (slide-up sheet) ─────────────────────────
+.reserve-panel {
+  position: fixed; inset: 0; z-index: 1000;
+  pointer-events: none; opacity: 0;
+  transition: opacity 0.25s ease;
+
+  &--open { pointer-events: all; opacity: 1; }
+
+  &__overlay {
+    position: absolute; inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+  }
+
+  &__sheet {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    border-radius: var(--pl-radius-xl) var(--pl-radius-xl) 0 0;
+    padding: 12px 24px 40px;
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    .reserve-panel--open & { transform: translateY(0); }
+  }
+
+  &__handle {
+    width: 40px; height: 4px; border-radius: 100px;
+    background: var(--pl-border-active); margin: 0 auto 20px;
+  }
+
+  &__title    { font-size: 1.2rem; margin-bottom: 4px; }
+  &__subtitle { font-size: 0.85rem; color: var(--pl-text-muted); display: flex; align-items: center; gap: 4px; margin: 0; ion-icon { font-size: 13px; } }
+
+  &__actions {
+    display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px;
+  }
+}
+.optional { color: var(--pl-text-muted); font-size: 0.75rem; font-weight: 400; }

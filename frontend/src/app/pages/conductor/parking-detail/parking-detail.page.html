@@ -1,0 +1,141 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/conductor/parking-list" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle del Parqueadero</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="detail-content">
+
+  <!-- Skeleton mientras carga -->
+  <div *ngIf="isLoading" class="skeleton-wrap">
+    <ion-skeleton-text animated style="height:120px; border-radius:16px; margin-bottom:16px;"></ion-skeleton-text>
+    <ion-skeleton-text animated style="height:40px; border-radius:8px; margin-bottom:12px;"></ion-skeleton-text>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+      <ion-skeleton-text animated *ngFor="let x of [1,2,3,4,5,6]" style="height:80px; border-radius:12px;"></ion-skeleton-text>
+    </div>
+  </div>
+
+  <ng-container *ngIf="!isLoading && lot">
+
+    <!-- Info del parqueadero -->
+    <div class="lot-info pl-card anim-fade-up">
+      <div class="lot-info__header">
+        <div class="lot-info__icon">
+          <ion-icon name="business-outline"></ion-icon>
+        </div>
+        <div>
+          <h2 class="lot-info__name">{{ lot.name }}</h2>
+          <p class="lot-info__address">
+            <ion-icon name="location-outline"></ion-icon>
+            {{ lot.address }}
+          </p>
+          <p class="lot-info__phone" *ngIf="lot.phone">
+            <ion-icon name="call-outline"></ion-icon>
+            {{ lot.phone }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Stats globales -->
+      <div class="lot-info__stats">
+        <div class="pl-stat">
+          <span class="pl-stat__value" style="color: var(--pl-success)">{{ lot.available_cars }}</span>
+          <span class="pl-stat__label">
+            <ion-icon name="car-outline"></ion-icon> Autos libres
+          </span>
+        </div>
+        <div class="pl-stat">
+          <span class="pl-stat__value" style="color: var(--pl-accent)">{{ lot.available_motorcycles }}</span>
+          <span class="pl-stat__label">
+            <ion-icon name="bicycle-outline"></ion-icon> Motos libres
+          </span>
+        </div>
+        <div class="pl-stat">
+          <span class="pl-stat__value">{{ lot.total_spaces }}</span>
+          <span class="pl-stat__label">Total cupos</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filtro de cupos -->
+    <div class="space-filter anim-fade-up anim-delay-1">
+      <p class="filter-label">Mostrar cupos</p>
+      <div class="filter-chips">
+        <button class="filter-chip" [class.filter-chip--active]="spaceFilter===''"    (click)="spaceFilter=''">    Todos </button>
+        <button class="filter-chip" [class.filter-chip--active]="spaceFilter==='CAR'" (click)="spaceFilter='CAR'"> <ion-icon name="car-outline"></ion-icon> Automóvil </button>
+        <button class="filter-chip" [class.filter-chip--active]="spaceFilter==='MOTO'"(click)="spaceFilter='MOTO'"><ion-icon name="bicycle-outline"></ion-icon> Moto </button>
+      </div>
+    </div>
+
+    <!-- Leyenda -->
+    <div class="legend anim-fade-up anim-delay-2">
+      <span class="legend-item legend-item--available"><ion-icon name="checkmark-circle"></ion-icon> Disponible</span>
+      <span class="legend-item legend-item--reserved"><ion-icon name="time"></ion-icon> Reservado</span>
+      <span class="legend-item legend-item--occupied"><ion-icon name="close-circle"></ion-icon> Ocupado</span>
+    </div>
+
+    <!-- Grilla de cupos -->
+    <div class="spaces-grid anim-fade-up anim-delay-3">
+      <button
+        *ngFor="let space of filteredSpaces"
+        class="space-tile"
+        [class]="'space-tile--' + getStatusClass(space.status)"
+        [disabled]="space.status !== 0"
+        (click)="selectSpace(space)"
+        [id]="'space-' + space.id">
+        <ion-icon [name]="space.vehicle_type === 'CAR' ? 'car-outline' : 'bicycle-outline'" class="space-tile__icon"></ion-icon>
+        <span class="space-tile__number">{{ space.space_number }}</span>
+        <ion-icon [name]="getStatusIcon(space.status)" class="space-tile__status"></ion-icon>
+      </button>
+    </div>
+
+  </ng-container>
+
+  <!-- Panel de reserva (slide-up) -->
+  <div class="reserve-panel" [class.reserve-panel--open]="showReserveForm">
+    <div class="reserve-panel__overlay" (click)="closeForm()"></div>
+    <div class="reserve-panel__sheet pl-card">
+      <div class="reserve-panel__handle"></div>
+      <h3 class="reserve-panel__title">
+        Reservar Cupo <span class="text-gradient">{{ selectedSpace?.space_number }}</span>
+      </h3>
+      <p class="reserve-panel__subtitle">
+        <ion-icon name="business-outline"></ion-icon> {{ lot?.name }}
+      </p>
+
+      <form [formGroup]="reserveForm">
+        <div class="pl-form-group mt-16">
+          <label class="pl-label">Placa del vehículo *</label>
+          <div class="pl-input-wrapper" [class.pl-input-wrapper--error]="reserveForm.get('vehicle_plate')?.invalid && reserveForm.get('vehicle_plate')?.touched">
+            <ion-icon name="car-outline" class="pl-input-icon"></ion-icon>
+            <ion-input id="input-plate" formControlName="vehicle_plate" placeholder="ABC123" class="pl-input" [style.text-transform]="'uppercase'"></ion-input>
+          </div>
+          <span class="pl-error" *ngIf="reserveForm.get('vehicle_plate')?.invalid && reserveForm.get('vehicle_plate')?.touched">
+            Placa requerida (3-7 caracteres alfanuméricos)
+          </span>
+        </div>
+
+        <div class="pl-form-group mt-16">
+          <label class="pl-label">Notas <span class="optional">(opcional)</span></label>
+          <div class="pl-input-wrapper">
+            <ion-icon name="chatbubble-outline" class="pl-input-icon"></ion-icon>
+            <ion-input id="input-notes" formControlName="notes" placeholder="Ej: Llegaré en 20 minutos" class="pl-input"></ion-input>
+          </div>
+        </div>
+
+        <div class="reserve-panel__actions mt-24">
+          <ion-button fill="outline" (click)="closeForm()" class="pl-btn-outline">Cancelar</ion-button>
+          <ion-button id="btn-confirm-reserve" (click)="confirmReservation()" class="pl-btn-primary" [disabled]="isReserving">
+            <ion-spinner *ngIf="isReserving" name="crescent" slot="start"></ion-spinner>
+            Confirmar
+          </ion-button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div style="height:32px;"></div>
+</ion-content>
